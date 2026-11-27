@@ -28,6 +28,7 @@ $_sunken: gtkshade("@theme_button_background_normal", 0.909);
 
 // The checkmark is a background layer under a cover in the fill color;
 // sliding the cover away draws the mark on, like Qt's dash pattern.
+// $c must be opaque: a translucent cover would let the mark show through.
 @mixin fill($c) {
 	background-color: $c;
 	background-image: linear-gradient($c, $c), -gtk-recolor(url("../assets/checkmark-symbolic.svg"));
