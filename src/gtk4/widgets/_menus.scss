@@ -104,6 +104,16 @@ popover, popover.background {
 
 			> box {
 				border-spacing: 1.5mm;
+
+				// hide GTK's hardcoded checkmark icon and use Breeze's via background-image instead
+				> image:last-child {
+					-gtk-icon-size: 14px;
+					-gtk-icon-filter: opacity(0);
+					background-image: -gtk-recolor(url("../assets/checkmark-symbolic.svg"));
+					background-position: center;
+					background-repeat: no-repeat;
+					background-size: 14px;
+				}
 			}
 
 			&:selected {
