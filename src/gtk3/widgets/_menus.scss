@@ -272,6 +272,10 @@ menu {
 	border: 1px solid gtk("@borders");
 }
 
+menu {
+	margin: 4px; // https://gitlab.gnome.org/GNOME/gtk/-/blob/11ba24a1f643447d98c09cf71dfe5be305d94733/gtk/theme/Adwaita/_common.scss#L2207
+}
+
 popover.background {
 	$shadow: rgba(0, 0, 0, 0.25);
 
