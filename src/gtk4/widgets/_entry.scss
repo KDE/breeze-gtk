@@ -231,3 +231,8 @@ combobox > box > button.combo:not(:only-child) {
 	}
 }
 
+
+text > placeholder {
+	color: gtk("@placeholder_text_color");
+	opacity: 1;
+}

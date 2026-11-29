@@ -185,6 +185,8 @@ these are pretty self explicative */
 @define-color link_color_breeze #{"" + $link_color};
 @define-color link_visited_color_breeze #{"" + $link_visited_color};
 
+@define-color placeholder_text_color_breeze #{"" + $ViewForegroundInactive};
+
 /*
 *
 * Titlebar Colors
@@ -271,3 +273,4 @@ these are pretty self explicative */
 @define-color success_color @success_color_breeze;
 @define-color content_view_bg @content_view_bg_breeze;
 @define-color text_view_bg @content_view_bg_breeze;
+@define-color placeholder_text_color @placeholder_text_color_breeze;

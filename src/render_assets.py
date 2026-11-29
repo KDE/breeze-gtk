@@ -856,7 +856,7 @@ gtk3 = open(os.path.join(args.gtk3_scss_dir, '_global.scss'), 'w')
 for key in sorted(_colors):
     if key == 'DisabledColor' or key == 'InactiveColor':
         gtk3.write('${0}:rgb({1});\n'.format(key, _colors[key]))
-    elif 'Disabled' in key or 'Inactive' in key:
+    elif key.startswith(('Disabled', 'Inactive')):
         gtk3.write('${0}:{1};\n'.format(key, _colors[key]))
     elif re.match('[0-9]+,[0-9]+,[0-9]+', _colors[key]):
         gtk3.write('${0}:rgb({1});\n'.format(key, _colors[key]))
