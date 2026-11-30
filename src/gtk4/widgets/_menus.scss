@@ -92,7 +92,7 @@ popover, popover.background {
 		margin: 0.75mm 0;
 	}
 
-	// GtkDropDown popup: checkmark marks the current item, no selection fill
+	// GtkDropDown popup: like Qt, the current item is shown selected rather than checkmarked
 	listview {
 		background: none;
 
@@ -103,24 +103,21 @@ popover, popover.background {
 			border-radius: $r;
 
 			> box {
-				border-spacing: 1.5mm;
+				border-spacing: 0;
 
-				// hide GTK's hardcoded checkmark icon and use Breeze's via background-image instead
+				// hide GTK's hardcoded checkmark icon
 				> image:last-child {
-					-gtk-icon-size: 14px;
-					-gtk-icon-filter: opacity(0);
-					background-image: -gtk-recolor(url("../assets/checkmark-symbolic.svg"));
-					background-position: center;
-					background-repeat: no-repeat;
-					background-size: 14px;
+					-gtk-icon-size: 0;
+					min-width: 0;
+					min-height: 0;
 				}
 			}
 
 			&:selected {
-				background: none;
 				color: inherit;
 			}
 
+			&:selected,
 			&:hover {
 				background-color: gtkalpha(gtk("@theme_button_decoration_focus"), 0.3);
 				border-color: gtkmix(gtk("@theme_button_decoration_focus"), gtk("@theme_fg_color"), 0.15);
@@ -131,6 +128,12 @@ popover, popover.background {
 				background-color: gtk("@theme_button_decoration_focus");
 				border-color: gtk("@theme_button_decoration_focus");
 			}
+		}
+
+		// Qt's highlight follows the mouse: drop the current item's highlight while another row is hovered
+		&:hover > row:selected:not(:hover):not(:active) {
+			background: none;
+			border-color: transparent;
 		}
 	}
 
